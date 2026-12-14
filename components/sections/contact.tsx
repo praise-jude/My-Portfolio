@@ -1,4 +1,4 @@
-import { MapPin, Mail } from "lucide-react";
+import { MapPin, Mail, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -14,6 +14,7 @@ type ContactProps = {
 export function Contact({ content, defaultSubject, headingLevel = "h2" }: ContactProps) {
   const Heading = headingLevel;
   const { email, location, availability } = content.contact.fields;
+  const whatsapp = content.socials.items.find((s) => s.label.trim().toLowerCase() === "whatsapp");
 
   return (
     <section id="contact" className="relative py-28 sm:py-36">
@@ -43,6 +44,17 @@ export function Contact({ content, defaultSubject, headingLevel = "h2" }: Contac
                 <Mail size={16} className="text-gold-bright" />
                 <CopyEmail email={email} />
               </div>
+              {whatsapp ? (
+                <a
+                  href={whatsapp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring flex items-center gap-2 text-foreground/90 hover:text-gold-bright"
+                >
+                  <MessageCircle size={16} className="text-gold-bright" />
+                  WhatsApp: 0803 530 5562
+                </a>
+              ) : null}
               {location ? (
                 <div className="flex items-center gap-2 text-sm text-muted">
                   <MapPin size={16} className="text-gold-bright" />

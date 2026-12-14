@@ -3,7 +3,7 @@ export const site = {
   title: "Entrepreneur & Digital Product Builder",
   statement:
     "I build intelligent software that solves real-world business and security challenges.",
-  email: "royalmandigitalconcept@gmail.com",
+  email: "info@royalmancloud.com",
   url: "https://www.jude-omini-ewah.com.ng",
   location: "Remote / Worldwide",
 };
@@ -12,6 +12,7 @@ export const socials = [
   { label: "GitHub", href: "https://github.com/praise-jude", key: "github" },
   { label: "LinkedIn", href: "https://linkedin.com/in/judeominiewah", key: "linkedin" },
   { label: "X", href: "https://x.com/judeominiewah", key: "x" },
+  { label: "WhatsApp", href: "https://wa.me/2348035305562", key: "whatsapp" },
   { label: "Email", href: `mailto:${site.email}`, key: "mail" },
 ] as const;
 

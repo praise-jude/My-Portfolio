@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         image: content.about.fields.photoUrl
           ? new URL(content.about.fields.photoUrl, site.url).toString()
           : undefined,
-        sameAs: content.socials.items.map((s) => s.url),
+        sameAs: content.socials.items.map((s) => s.url).filter((u) => !u.startsWith("https://wa.me/")),
         knowsAbout: content.interests.items.map((i) => i.title),
         founder: { "@id": `${site.url}/#brand` },
       },

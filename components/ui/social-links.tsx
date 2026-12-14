@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Globe, Mail } from "lucide-react";
+import { Globe, Mail, MessageCircle } from "lucide-react";
 import { GithubIcon, LinkedinIcon, XIcon } from "@/components/ui/social-icons";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +9,7 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   x: XIcon,
   twitter: XIcon,
   email: Mail,
+  whatsapp: MessageCircle,
 };
 
 type SocialLinksProps = {
