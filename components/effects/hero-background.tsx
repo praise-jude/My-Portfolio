@@ -6,11 +6,11 @@ import { ParticleField } from "./particle-field";
 const snippets = [
   {
     code: "const developer = {\n  name: 'Jude',\n  ships: true,\n};",
-    className: "left-[4%] top-[14%] text-cyan-300/35",
+    className: "left-[4%] top-[14%] hidden text-cyan-300/35 md:block",
   },
   {
     code: "$ git push origin main\n✓ build passed\n✓ deployed",
-    className: "right-[4%] top-[17%] text-emerald-300/35",
+    className: "right-[4%] top-[17%] hidden text-emerald-300/35 md:block",
   },
   {
     code: "async function solve(problem) {\n  return build(problem);\n}",
