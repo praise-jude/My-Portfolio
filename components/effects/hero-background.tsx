@@ -3,6 +3,25 @@
 import { useRef, type PointerEvent } from "react";
 import { ParticleField } from "./particle-field";
 
+const snippets = [
+  {
+    code: "const developer = {\n  name: 'Jude',\n  ships: true,\n};",
+    className: "left-[4%] top-[14%] text-cyan-300/35",
+  },
+  {
+    code: "$ git push origin main\n✓ build passed\n✓ deployed",
+    className: "right-[4%] top-[17%] text-emerald-300/35",
+  },
+  {
+    code: "async function solve(problem) {\n  return build(problem);\n}",
+    className: "bottom-[14%] left-[5%] hidden text-violet-300/35 md:block",
+  },
+  {
+    code: "<Product\n  secure\n  scalable\n/>",
+    className: "bottom-[16%] right-[7%] hidden text-sky-300/35 md:block",
+  },
+];
+
 export function HeroBackground() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -37,10 +56,20 @@ export function HeroBackground() {
         }}
       />
 
-      {/* soft color blobs for depth */}
-      <div className="absolute left-[8%] top-[12%] h-[26rem] w-[26rem] animate-pulse-slow rounded-full bg-gold/15 blur-[120px]" />
-      <div className="absolute right-[6%] top-[30%] h-[22rem] w-[22rem] animate-float rounded-full bg-electric/15 blur-[130px]" />
-      <div className="absolute bottom-[-10%] left-1/3 h-[20rem] w-[20rem] rounded-full bg-electric/10 blur-[140px]" />
+      {/* indigo, cyan and violet aurora */}
+      <div className="absolute left-[-12%] top-[-6%] h-[32rem] w-[32rem] animate-pulse-slow rounded-full bg-indigo-600/35 blur-[120px]" />
+      <div className="absolute right-[-10%] top-[18%] h-[28rem] w-[28rem] animate-float rounded-full bg-cyan-500/25 blur-[130px]" />
+      <div className="absolute bottom-[-8%] left-1/4 h-[26rem] w-[26rem] rounded-full bg-violet-600/30 blur-[140px]" />
+
+      {/* faint code around the edges */}
+      {snippets.map((snippet) => (
+        <pre
+          key={snippet.code}
+          className={`absolute animate-float font-mono text-[10px] leading-relaxed sm:text-xs ${snippet.className}`}
+        >
+          {snippet.code}
+        </pre>
+      ))}
 
       <ParticleField />
 
