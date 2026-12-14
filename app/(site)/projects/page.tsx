@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Digital products by Jude Omini Ewah across business management, AI, financial technology, digital services, and cloud infrastructure.",
   alternates: { canonical: "/projects" },
-  openGraph: { url: `${site.url}/projects`, title: `Projects — ${site.name}` },
+  openGraph: { url: `${site.url}/projects`, title: `Projects — ${site.name}`, images: "/opengraph-image" },
 };
 
 const groups = [

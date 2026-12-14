@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${site.url}/projects/${project.slug}`,
       title,
       description,
-      images: project.cover_url ? [{ url: project.cover_url }] : undefined,
+      images: project.cover_url ? [{ url: project.cover_url }] : "/opengraph-image",
     },
   };
 }

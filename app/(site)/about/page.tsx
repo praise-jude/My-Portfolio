@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "About",
     description: about.fields.summary.slice(0, 300),
     alternates: { canonical: "/about" },
-    openGraph: { url: `${site.url}/about`, title: `About — ${site.name}` },
+    openGraph: { url: `${site.url}/about`, title: `About — ${site.name}`, images: "/opengraph-image" },
   };
 }
 

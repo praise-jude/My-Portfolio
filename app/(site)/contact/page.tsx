@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description: `Get in touch with ${site.name} about projects, partnerships, and collaborations.`,
   alternates: { canonical: "/contact" },
-  openGraph: { url: `${site.url}/contact`, title: `Contact — ${site.name}` },
+  openGraph: { url: `${site.url}/contact`, title: `Contact — ${site.name}`, images: "/opengraph-image" },
 };
 
 export default async function ContactPage() {

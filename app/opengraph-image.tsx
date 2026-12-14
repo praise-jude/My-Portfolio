@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/data";
 
@@ -5,6 +7,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
+  const icon = await readFile(join(process.cwd(), "app/icon.svg"), "base64");
+
   return new ImageResponse(
     (
       <div
@@ -16,11 +20,13 @@ export default async function Image() {
           alignItems: "flex-start",
           justifyContent: "center",
           padding: "90px",
-          background: "#050505",
+          background: "#070b1a",
           backgroundImage:
-            "radial-gradient(circle at 80% 20%, rgba(59,130,246,0.35), transparent 55%), radial-gradient(circle at 15% 85%, rgba(16,185,129,0.28), transparent 50%)",
+            "radial-gradient(circle at 80% 20%, rgba(79,70,229,0.45), transparent 55%), radial-gradient(circle at 15% 85%, rgba(6,182,212,0.28), transparent 50%)",
         }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`data:image/svg+xml;base64,${icon}`} width={96} height={96} alt="" style={{ marginBottom: 32 }} />
         <div
           style={{
             display: "flex",

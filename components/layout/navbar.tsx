@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/ui/logo";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -74,9 +75,12 @@ export function Navbar() {
           <Link
             href="/"
             aria-label="Jude Omini Ewah — home"
-            className="focus-ring shrink-0 rounded-full text-sm font-semibold tracking-tight text-foreground"
+            className="focus-ring flex shrink-0 items-center gap-2 rounded-full text-sm font-semibold tracking-tight text-foreground"
           >
-            J<span className="text-gold-bright">.</span>Ewah
+            <Logo className="h-8 w-8" />
+            <span>
+              Jude <span className="text-gold-bright">Ewah</span>
+            </span>
           </Link>
 
           <ul className="hidden items-center gap-1 md:flex">
