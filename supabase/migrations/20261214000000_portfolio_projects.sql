@@ -1,0 +1,57 @@
+-- Adds the rest of the portfolio and brings the first seed rows up to date.
+-- Safe to run again: a row that has been edited (in /admin/projects, or by an
+-- earlier run of this file) has updated_at <> created_at and is left alone.
+insert into public.projects as p
+  (slug, name, tagline, description, category, status, tech_stack, website_url, featured, display_order)
+values
+  ('inventra', 'Inventra', 'Retail Operations Platform',
+   'Inventory and point-of-sale software for small and medium businesses, sold as Royal Inventra: stock control, sales, supplier orders, profit analytics and reporting, on the web and in a companion phone app.',
+   'Business Management', 'live', array['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'Supabase', 'Expo (React Native)']::text[], 'https://www.royalinventra.com.ng', true, 1),
+  ('fraudshield-ai', 'FraudShield AI', 'AI-Powered Trust & Risk Platform',
+   'A fraud monitoring dashboard with transaction risk scoring, case management, a rules engine, reports and an audit log. It currently runs on a simulated transaction feed, with a companion phone app.',
+   'Security & AI', 'in_development', array['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Expo (React Native)']::text[], 'https://fraudshield.royalmancloud.com', true, 2),
+  ('forex-ai', 'Forex AI', 'AI Market Intelligence Platform',
+   'My forex analysis and trading automation system. It monitors markets across several timeframes, applies risk limits before any order, and reports through a web dashboard and a phone app.',
+   'Financial Technology', 'live', array['Next.js', 'TypeScript', 'Drizzle', 'PostgreSQL', 'Expo (React Native)']::text[], null, true, 3),
+  ('royalman-digital-concepts', 'Royalman Digital Concepts', 'Digital business & technology brand',
+   'My digital business and technology brand: websites and SEO services in Abuja, and the home for the products and platforms I build.',
+   'Brand', 'live', array['React', 'Vite', 'Tailwind CSS']::text[], 'https://rdc.royalmancloud.com', false, 4),
+  ('royalman-cloud', 'Royalman Cloud', 'Domains, hosting & cloud',
+   'A domain and hosting platform running on its own server: domain registration, website hosting with deploys from GitHub, managed databases, backups, a CDN and a customer control panel.',
+   'Cloud Infrastructure', 'live', array['Fastify', 'Next.js', 'PostgreSQL', 'Linux']::text[], 'https://royalmancloud.com', false, 5),
+  ('wealthora', 'Wealthora', 'Digital wealth platform',
+   'A digital wealth platform concept.',
+   'Financial Technology', 'planned', array[]::text[], null, false, 6),
+  ('wealthorabet', 'WealthoraBet', 'Betting & digital services',
+   'A sports betting site with member accounts, a funded wallet, fixed-odds singles and accumulators, role-based administration and an audit log.',
+   'Digital Services', 'live', array['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL']::text[], 'https://www.wealthorabet.com', false, 7),
+  ('vidora-ai', 'Vidora AI', 'AI video creation',
+   'A video creation studio in progress. Photo slideshows with beat-matched timing and a personal music and sound library work today.',
+   'Artificial Intelligence', 'in_development', array['React', 'Vite', 'TypeScript', 'Express', 'Prisma', 'Expo (React Native)']::text[], 'https://vidora-ai-web.vercel.app', false, 8),
+  ('royal-vpn', 'Royal-VPN', 'Fast, private VPN for Android',
+   'A VPN service with an Android app, its own exit servers, in-app payments, a customer website and an admin control panel.',
+   'Security', 'live', array['Expo (React Native)', 'Next.js', 'TypeScript', 'Express', 'PostgreSQL']::text[], 'https://royal-vpn.royalmancloud.com', false, 9),
+  ('royal-chat', 'Royal Chat', 'Messaging, voice and video calls',
+   'A messaging platform for web and Android: direct and group chats, optional end-to-end encrypted chats, voice and video calls, statuses, live streaming, communities and business profiles.',
+   'Communication', 'live', array['Next.js', 'TypeScript', 'Expo (React Native)', 'PostgreSQL', 'WebRTC']::text[], 'https://royalchat.royalmancloud.com', false, 10),
+  ('school-website-system', 'School Website System', 'Website and admin panel for schools',
+   'A reusable school website with admissions, news, gallery and an admin panel. Each school gets its own name, colours, logo and class levels. The link opens a demo school.',
+   'Education', 'live', array['PHP', 'SQLite']::text[], 'https://h-hbh86cv.royalmancloud.com/school-demo/', false, 11),
+  ('scamshield', 'ScamShield', 'Scam and phishing checker',
+   'A web app and browser extension that scans a page for scams, phishing and fakes.',
+   'Security', 'in_development', array['React', 'Vite', 'Browser extension']::text[], null, false, 12),
+  ('royal-dating', 'Royal Dating', 'Mobile dating app',
+   'A mobile dating app with its own backend service.',
+   'Social', 'in_development', array['Expo (React Native)', 'Express', 'MongoDB']::text[], null, false, 13),
+  ('royalman-business-app', 'Royalman Business App', 'Shop and business management prototype',
+   'An early business management prototype covering sales, stock, suppliers, payroll, a debt book and an online store.',
+   'Business Management', 'archived', array['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Supabase']::text[], null, false, 14)
+on conflict (slug) do update set
+  name = excluded.name,
+  tagline = excluded.tagline,
+  description = excluded.description,
+  category = excluded.category,
+  status = excluded.status,
+  tech_stack = excluded.tech_stack,
+  website_url = excluded.website_url
+where p.updated_at = p.created_at;

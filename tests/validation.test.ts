@@ -70,9 +70,21 @@ describe("project form validation", () => {
   });
 
   it("fallback projects never invent links", () => {
+    // Add an address here only after checking that it really serves the product.
+    const verified = [
+      "https://www.royalinventra.com.ng",
+      "https://fraudshield.royalmancloud.com",
+      "https://rdc.royalmancloud.com",
+      "https://royalmancloud.com",
+      "https://www.wealthorabet.com",
+      "https://vidora-ai-web.vercel.app",
+      "https://royal-vpn.royalmancloud.com",
+      "https://royalchat.royalmancloud.com",
+      "https://h-hbh86cv.royalmancloud.com/school-demo/",
+    ];
     for (const p of fallbackProjects) {
       expect(p.download_url).toBeNull();
-      if (p.website_url) expect(p.website_url).toBe("https://royalmancloud.com");
+      if (p.website_url) expect(verified).toContain(p.website_url);
     }
   });
 });

@@ -29,6 +29,10 @@ The migration is additive and idempotent. It:
 
 It never drops or rewrites existing data, so it's safe to run again.
 
+Then run `supabase/migrations/20261214000000_portfolio_projects.sql` the same way. It
+adds the remaining products and updates the original seed rows with their current
+status, tech stack and links. Rows you have edited in `/admin/projects` are left alone.
+
 (Alternatively, with the Supabase CLI linked to the project: `supabase db push`.)
 
 ### 1.3 Create the administrator account
